@@ -9,34 +9,24 @@ const GREEN = "var(--neon-green)";
 
 const groups = [
   {
-    label: "Offensive Security",
-    items: [
-      "Burp Suite",
-      "Metasploit",
-      "Nmap",
-      "Wireshark",
-      "Ghidra",
-      "radare2",
-      "pwntools",
-      "mitmproxy",
-      "Hashcat",
-    ],
-  },
-  {
     label: "Languages",
-    items: ["Python", "C/C++", "Rust", "TypeScript", "Java", "Bash", "Assembly", "Solidity"],
+    items: ["TypeScript", "JavaScript", "Python", "Java", "C/C++", "Rust", "Bash", "SQL"],
   },
   {
-    label: "Cryptography",
-    items: ["AES-256-GCM", "RSA-2048", "Argon2id", "SHA-256", "zk-SNARKs", "TLS", "PKI", "WebCrypto"],
+    label: "Frontend",
+    items: ["React", "Next.js", "Vite", "Tailwind CSS", "Framer Motion", "GSAP", "Three.js", "HTML/CSS"],
   },
   {
-    label: "Frameworks & Backend",
-    items: ["Flask", "Spring Boot", "React", "Node.js", "REST API", "ML Inference"],
+    label: "Backend & APIs",
+    items: ["Node.js", "Express", "Spring Boot", "FastAPI", "Flask", "REST API", "GraphQL", "WebSockets"],
   },
   {
-    label: "Infra & DevOps",
-    items: ["Linux", "Docker", "Kali Linux", "AWS", "Git", "Nginx", "PostgreSQL"],
+    label: "Databases & Storage",
+    items: ["PostgreSQL", "MySQL", "SQLite", "Prisma ORM", "Redis", "S3"],
+  },
+  {
+    label: "Infra, DevOps & Tools",
+    items: ["Docker", "AWS", "Linux", "Git", "GitHub Actions", "Nginx", "Vite", "Jest"],
   },
 ];
 
@@ -86,11 +76,11 @@ export function Skills() {
             className="text-5xl font-bold leading-tight sm:text-6xl"
             style={{ fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-0.02em" }}
           >
-            Stack &amp; <span style={{ color: GREEN }}>arsenal.</span>
+            Stack &amp; <span style={{ color: GREEN }}>tools.</span>
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Technologies, tools, and frameworks I use to build, secure,
-            and ship impactful solutions.
+            Technologies, frameworks, and platforms I use to design, build,
+            and ship production-grade software.
           </p>
         </div>
 

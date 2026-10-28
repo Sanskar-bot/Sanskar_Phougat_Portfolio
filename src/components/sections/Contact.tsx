@@ -1,11 +1,12 @@
-import { FiGithub, FiLinkedin, FiTarget } from "react-icons/fi";
+import { FiGithub, FiLinkedin } from "react-icons/fi";
 import { Mail } from "lucide-react";
+import { SiLeetcode } from "react-icons/si";
 
 const socials = [
   { icon: Mail, label: "Email", value: "sanskarphougat2004@gmail.com", href: "https://mail.google.com/mail/?view=cm&to=sanskarphougat2004@gmail.com" },
   { icon: FiLinkedin, label: "LinkedIn", value: "sanskar-phougat", href: "https://linkedin.com/in/sanskar-phougat" },
   { icon: FiGithub, label: "GitHub", value: "Sanskar-bot", href: "https://github.com/Sanskar-bot" },
-  { icon: FiTarget, label: "TryHackMe", value: "Sanskar2003", href: "https://tryhackme.com/p/Sanskar2003" },
+  { icon: SiLeetcode, label: "LeetCode", value: "Sanskar_Phougat", href: "https://leetcode.com/u/Sanskar_Phougat/" },
 ];
 
 export function Contact() {
@@ -18,7 +19,7 @@ export function Contact() {
           <span className="h-px w-8 bg-primary opacity-50" />
         </div>
         <h2 className="text-5xl font-bold leading-tight sm:text-7xl">Let's <span className="text-gradient">connect.</span></h2>
-        <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Open to security research collaborations, internships and freelance offensive engagements. The fastest way to reach me is email.</p>
+        <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Open to full-time SDE roles, internships and interesting engineering collaborations. The fastest way to reach me is email.</p>
 
         <a href="https://mail.google.com/mail/?view=cm&to=sanskarphougat2004@gmail.com" target="_blank" rel="noreferrer" className="mt-10 inline-block rounded-full bg-primary px-10 py-5 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105" style={{ boxShadow: "var(--shadow-neon)" }}>
           sanskarphougat2004@gmail.com →

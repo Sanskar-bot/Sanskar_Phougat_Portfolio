@@ -6,7 +6,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CATEGORIES = ["All", "Security Tooling", "Cryptography", "AI / ML", "Backend"] as const;
+const CATEGORIES = ["All", "Full-Stack", "Systems & Backend", "AI / ML", "Browser Extension"] as const;
 type Category = (typeof CATEGORIES)[number];
 
 const projects: {
@@ -22,77 +22,78 @@ const projects: {
   {
     n: "01",
     title: "VaultZero",
-    tag: "Zero-Knowledge Password Manager",
-    desc: "Google Password Manager-style autofill — with a guarantee Google can't make: the server only ever sees ciphertext. Argon2id-derived keys, AES-256-GCM encryption, phishing-aware origin matching, dual-path recovery (master password or one-time key), per-entry sharing PINs, and native Android AutofillService + iOS CredentialProvider extension.",
-    stack: ["TypeScript", "AES-256-GCM", "Argon2id", "Browser Extension", "Android", "iOS", "React", "Prisma"],
+    tag: "End-to-End Encrypted Password Manager",
+    desc: "Cross-platform password manager with Google Password Manager-style autofill — the server only ever stores ciphertext. Argon2id key derivation, AES-256-GCM encryption, phishing-aware origin matching, dual-path recovery, per-entry sharing PINs, and native Android AutofillService + iOS CredentialProvider extension.",
+    stack: ["TypeScript", "React", "Prisma", "AES-256-GCM", "Argon2id", "Browser Extension", "Android", "iOS"],
     href: "https://github.com/Sanskar-bot/VaultZero",
-    categories: ["Security Tooling", "Cryptography"],
+    categories: ["Full-Stack", "Browser Extension"],
     featured: true,
   },
   {
     n: "02",
     title: "SecureHealth",
     tag: "Encrypted Medical Records Platform",
-    desc: "End-to-end encrypted medical data sharing system. Client-side AES-256-GCM encryption, RSA key wrapping, and Windows DPAPI-backed private key storage ensure the server sees zero plaintext. Fully migrated to PostgreSQL with 19 tables covering users, patients, doctors, rate limits, and a complete audit log.",
-    stack: ["Python", "Flask", "AES-256-GCM", "RSA-2048", "DPAPI", "PostgreSQL"],
+    desc: "Full-stack medical data sharing platform with client-side AES-256-GCM encryption, RSA key wrapping, and DPAPI-backed private key storage. PostgreSQL backend with 19 relational tables covering users, patients, doctors, rate limits, and a complete audit log. Zero plaintext ever reaches the server.",
+    stack: ["Python", "Flask", "PostgreSQL", "AES-256-GCM", "RSA-2048", "REST API", "DPAPI"],
     href: "https://github.com/Sanskar-bot/medical-data-decentralisation",
-    categories: ["Cryptography", "Backend"],
+    categories: ["Full-Stack", "Systems & Backend"],
     featured: true,
   },
   {
     n: "03",
     title: "Clarifact",
     tag: "AI-Powered Real-Time Fact Checker",
-    desc: "Manifest V3 Chrome Extension that intercepts claims on any web page and stress-tests them in real time. Nvidia Nemotron Nano 30B via Amazon Bedrock + Tavily web search cross-reference each claim, while a local TF-IDF cosine similarity + negation detector adds offline comparison — injecting a live verdict sidebar without ever slowing the page.",
+    desc: "Manifest V3 Chrome Extension that intercepts claims on any web page and stress-tests them in real time. Nvidia Nemotron Nano 30B via Amazon Bedrock + Tavily web search cross-reference each claim, while a local TF-IDF cosine similarity + negation detector adds offline comparison — injecting a live verdict sidebar without slowing the page.",
     stack: ["JavaScript", "Chrome Extension MV3", "Amazon Bedrock", "Nvidia Nemotron", "Tavily API", "Express", "TF-IDF"],
     href: "https://github.com/Sanskar-bot/clarifact",
-    categories: ["AI / ML", "Security Tooling"],
+    categories: ["AI / ML", "Browser Extension"],
     featured: true,
   },
   {
     n: "04",
     title: "PhishingCheck4U",
-    tag: "Real-Time Phishing Detection Service",
-    desc: "Hosted email phishing detection and OSINT intelligence service. 15+ header features scored by rule-based ML, live AbuseIPDB + VirusTotal + WHOIS API integrations, automated IMAP polling, and an SMTP report responder. 90% accuracy at under 80ms p99 latency.",
+    tag: "Real-Time Email Analysis Service",
+    desc: "Hosted email analysis and threat intelligence service. 15+ header features scored by rule-based ML, live AbuseIPDB + VirusTotal + WHOIS API integrations, automated IMAP polling, and an SMTP report responder. 90% accuracy at under 80ms p99 latency — deployed and serving real traffic.",
     stack: ["Python", "FastAPI", "ML", "SQLite", "AbuseIPDB", "VirusTotal API", "IMAP/SMTP"],
     href: "https://github.com/Sanskar-bot/PhishingCheck4U",
-    categories: ["Security Tooling", "AI / ML"],
+    categories: ["AI / ML", "Systems & Backend"],
   },
   {
     n: "05",
     title: "PassGuard",
     tag: "Offline Browser Password Analyzer",
-    desc: "Browser extension that evaluates password strength entirely offline. Trie-based substring search detects leet-speak wordlist matches, entropy scoring flags predictable patterns, username similarity checks catch credential-stuffing shortcuts, and CUPP-inspired context-aware suggestions are generated from domain metadata — zero data ever leaves the device.",
+    desc: "Browser extension that evaluates password strength entirely offline — zero data leaves the device. Trie-based substring search detects leet-speak wordlist matches, entropy scoring flags predictable patterns, username similarity checks catch stuffing shortcuts, and CUPP-inspired context-aware suggestions are generated from domain metadata.",
     stack: ["JavaScript", "Chrome Extension", "Trie Search", "NLP", "CUPP", "Python"],
     href: "https://github.com/Sanskar-bot/PassGuard",
-    categories: ["Security Tooling", "Cryptography"],
+    categories: ["Browser Extension", "Systems & Backend"],
   },
   {
     n: "06",
     title: "E2E Attack Lab",
-    tag: "Live MITM Attack Research & Demo",
-    desc: "Three-act live demo of a key-substitution Man-in-the-Middle attack defeating RSA+AES-256-GCM. An mitmproxy script injects mock public keys mid-handshake while a real-time monitoring dashboard visualises the attack. SHA-256 fingerprint verification (Signal-style 'Safety Numbers') is demonstrated as the defense. Built for CyberPeace Foundation.",
-    stack: ["Python", "mitmproxy", "Flask", "Wireshark", "AES-256-GCM", "RSA"],
+    tag: "Interactive MITM Attack Demo & Dashboard",
+    desc: "Three-act live demo of a key-substitution Man-in-the-Middle attack with a real-time React monitoring dashboard. An mitmproxy script injects mock public keys mid-handshake while the dashboard visualises the attack in real time. Built for CyberPeace Foundation as an interactive educational tool.",
+    stack: ["Python", "React", "Flask", "mitmproxy", "WebSockets", "AES-256-GCM", "RSA"],
     href: "https://github.com/Sanskar-bot/E2E-Encryption-Attack-Lab",
-    categories: ["Security Tooling", "Cryptography"],
+    categories: ["Full-Stack", "Systems & Backend"],
   },
   {
     n: "07",
     title: "VaultStream",
     tag: "E2E Encrypted Video & Image Streaming",
-    desc: "Self-hosted secure media streaming over HTTPS. AES-128-GCM with PBKDF2 key derivation encrypts raw camera frames client-side before transmission; the server never touches plaintext video. Server-Sent Events stream live SSE logs, and a one-click script auto-provisions SSL certificates for the local network.",
+    desc: "Self-hosted secure media streaming over HTTPS. AES-128-GCM with PBKDF2 key derivation encrypts raw camera frames client-side before transmission. Server-Sent Events stream live logs, and a one-click script auto-provisions SSL certificates for the local network.",
     stack: ["Python", "Flask", "AES-128-GCM", "PBKDF2", "SSE", "HTTPS", "OpenSSL"],
     href: "https://github.com/Sanskar-bot/secure-media-encryption",
-    categories: ["Cryptography", "Backend"],
+    categories: ["Full-Stack", "Systems & Backend"],
   },
   {
     n: "08",
     title: "TaskFlow API",
     tag: "Production-Grade REST API",
-    desc: "Scalable task management REST API mirroring enterprise Salesforce service patterns. Spring Boot + PostgreSQL with JWT auth, layered Repository/Service/Controller architecture, 80%+ test coverage, and CI/CD. Modular by design and ready to extend with RBAC, rate limiting, or event sourcing.",
-    stack: ["Java", "Spring Boot", "PostgreSQL", "JWT", "JUnit 5", "REST API"],
+    desc: "Scalable task management REST API modelled on enterprise service patterns. Spring Boot + PostgreSQL with JWT auth, layered Repository/Service/Controller architecture, 80%+ unit test coverage with JUnit 5, and CI/CD pipeline. Modular by design and ready to extend with RBAC, rate limiting, or event sourcing.",
+    stack: ["Java", "Spring Boot", "PostgreSQL", "JWT", "JUnit 5", "REST API", "CI/CD"],
     href: "https://github.com/Sanskar-bot/A-Task-Management-REST-API-in-Java",
-    categories: ["Backend"],
+    categories: ["Systems & Backend"],
+    featured: true,
   },
 ];
 
@@ -129,7 +130,7 @@ export function Projects() {
             </h2>
           </div>
           <p className="max-w-sm text-sm text-muted-foreground">
-            Security tooling, applied cryptography, AI integrations and zero-knowledge system design.
+            Full-stack apps, distributed systems, AI integrations and developer tooling — built from scratch and deployed.
           </p>
         </div>
 
