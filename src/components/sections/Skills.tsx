@@ -10,7 +10,7 @@ const GREEN = "var(--neon-green)";
 const groups = [
   {
     label: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "Java", "C/C++", "Rust", "Bash", "SQL"],
+    items: ["Python", "SQL", "TypeScript", "JavaScript", "Java", "C/C++", "Bash"],
   },
   {
     label: "Frontend",
@@ -18,15 +18,23 @@ const groups = [
   },
   {
     label: "Backend & APIs",
-    items: ["Node.js", "Express", "Spring Boot", "FastAPI", "Flask", "REST API", "GraphQL", "WebSockets"],
+    items: ["FastAPI", "Flask", "Node.js", "Express", "Spring Boot", "REST API", "GraphQL", "JWT"],
   },
   {
     label: "Databases & Storage",
-    items: ["PostgreSQL", "MySQL", "SQLite", "Prisma ORM", "Redis", "S3"],
+    items: ["PostgreSQL", "SQLAlchemy", "Alembic", "MySQL", "MongoDB", "Prisma ORM"],
   },
   {
-    label: "Infra, DevOps & Tools",
-    items: ["Docker", "AWS", "Linux", "Git", "GitHub Actions", "Nginx", "Vite", "Jest"],
+    label: "Infra, DevOps & Testing",
+    items: ["Docker", "AWS EC2", "GitHub Actions", "Vercel", "Render", "Linux", "Git", "pytest", "Vitest"],
+  },
+  {
+    label: "Security",
+    items: ["OWASP Top 10", "Access Control", "AES-GCM", "RSA", "Argon2id", "TLS", "SPF/DKIM/DMARC", "Burp Suite", "Wireshark", "mitmproxy"],
+  },
+  {
+    label: "AI & LLM",
+    items: ["Claude API", "Claude Code", "MCP", "Prompt Engineering", "AWS Bedrock", "Ollama", "Faster-Whisper"],
   },
 ];
 

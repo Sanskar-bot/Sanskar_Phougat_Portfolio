@@ -6,6 +6,7 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { Credentials } from "@/components/sections/Credentials";
 import { Contact } from "@/components/sections/Contact";
 
 export const Route = createFileRoute("/")({
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   useEffect(() => {
-    document.title = "Sanskar Phougat — Cybersecurity Researcher & Security Engineer";
+    document.title = "Sanskar Phougat — Software Engineer · Backend, Security & AI";
   }, []);
 
   return (
@@ -25,6 +26,7 @@ function Index() {
       <About />
       <Skills />
       <Projects />
+      <Credentials />
       <Contact />
     </main>
   );

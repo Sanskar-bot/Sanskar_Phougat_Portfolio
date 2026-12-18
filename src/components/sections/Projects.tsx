@@ -16,84 +16,95 @@ const projects: {
   desc: string;
   stack: string[];
   href: string;
+  live?: string;
   categories: Category[];
   featured?: boolean;
 }[] = [
   {
     n: "01",
-    title: "VaultZero",
-    tag: "End-to-End Encrypted Password Manager",
-    desc: "Cross-platform password manager with Google Password Manager-style autofill — the server only ever stores ciphertext. Argon2id key derivation, AES-256-GCM encryption, phishing-aware origin matching, dual-path recovery, per-entry sharing PINs, and native Android AutofillService + iOS CredentialProvider extension.",
-    stack: ["TypeScript", "React", "Prisma", "AES-256-GCM", "Argon2id", "Browser Extension", "Android", "iOS"],
-    href: "https://github.com/Sanskar-bot/VaultZero",
-    categories: ["Full-Stack", "Browser Extension"],
+    title: "Gatepass",
+    tag: "Event Ticket Booking System · Live",
+    desc: "Full-stack ticket booking app built test-first for Incubyte's TDD kata: register, search events, book and cancel tickets, plus an admin desk. A 20-thread concurrency test caught an overbooking race (7 tickets sold for 5 seats), fixed with one conditional SQL UPDATE that also blocks double cancels. 149 backend tests at 99% coverage, 39 frontend tests at 95%, CI on every push. AI coding agents (Claude) wrote most of the code under test-first rules I set, and I reviewed every milestone.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "JWT", "React", "TypeScript", "pytest", "Vitest", "GitHub Actions"],
+    href: "https://github.com/Sanskar-bot/gatepass",
+    live: "https://gatepass-three-pi.vercel.app",
+    categories: ["Full-Stack", "Systems & Backend"],
     featured: true,
   },
   {
     n: "02",
-    title: "SecureHealth",
-    tag: "Encrypted Medical Records Platform",
-    desc: "Full-stack medical data sharing platform with client-side AES-256-GCM encryption, RSA key wrapping, and DPAPI-backed private key storage. PostgreSQL backend with 19 relational tables covering users, patients, doctors, rate limits, and a complete audit log. Zero plaintext ever reaches the server.",
-    stack: ["Python", "Flask", "PostgreSQL", "AES-256-GCM", "RSA-2048", "REST API", "DPAPI"],
+    title: "MedVault",
+    tag: "Zero-Trust Medical Data Platform",
+    desc: "Doctor and patient portals for encrypted medical records: hybrid RSA + AES-256-GCM so the server stores only ciphertext, consent-based time-limited doctor access, and audit logs. Hindi/English voice dictation runs Faster-Whisper and a local LLM (Ollama, JSON-only) with a grounding check that drops anything not in the transcript. Fixed 25 security issues including an IDOR, 200+ pytest tests, query latency cut 42% with indexes and pooling.",
+    stack: ["Python", "Flask", "PostgreSQL", "AES-256-GCM", "RSA", "Faster-Whisper", "Ollama", "Docker", "AWS EC2"],
     href: "https://github.com/Sanskar-bot/medical-data-decentralisation",
-    categories: ["Full-Stack", "Systems & Backend"],
+    categories: ["Full-Stack", "Systems & Backend", "AI / ML"],
     featured: true,
   },
   {
     n: "03",
     title: "Clarifact",
     tag: "AI-Powered Real-Time Fact Checker",
-    desc: "Manifest V3 Chrome Extension that intercepts claims on any web page and stress-tests them in real time. Nvidia Nemotron Nano 30B via Amazon Bedrock + Tavily web search cross-reference each claim, while a local TF-IDF cosine similarity + negation detector adds offline comparison — injecting a live verdict sidebar without slowing the page.",
-    stack: ["JavaScript", "Chrome Extension MV3", "Amazon Bedrock", "Nvidia Nemotron", "Tavily API", "Express", "TF-IDF"],
+    desc: "Manifest V3 Chrome Extension that fact-checks selected text on any page and shows the verdict in an injected sidebar. An Express backend runs web search (Tavily), source scraping and NLP scoring, then asks Nvidia Nemotron Nano 30B on Amazon Bedrock for a verdict. Prompts and output formats tuned across 1,000+ test cases. Built during my CyberPeace internship and deployed on Render.",
+    stack: ["JavaScript", "Chrome Extension MV3", "Amazon Bedrock", "Nvidia Nemotron", "Tavily API", "Express", "Render"],
     href: "https://github.com/Sanskar-bot/clarifact",
     categories: ["AI / ML", "Browser Extension"],
     featured: true,
   },
   {
     n: "04",
+    title: "PassGuard",
+    tag: "Offline Password Strength Analyzer · Live",
+    desc: "Web app and Manifest V3 extension (Chrome, Firefox, Edge) that scores passwords entirely offline: entropy scoring, trie-based substring search with leet-speak normalization, keyboard-walk detection, and a CUPP-inspired personal attack engine in a Web Worker. Breach checks use HaveIBeenPwned's k-anonymity API, so only a hash prefix leaves the device. Shadow DOM UI hardened with a Content Security Policy.",
+    stack: ["JavaScript", "Chrome Extension MV3", "Web Workers", "Trie Search", "HIBP k-Anonymity", "Shadow DOM"],
+    href: "https://github.com/Sanskar-bot/PassGuard",
+    live: "https://passguard-two.vercel.app",
+    categories: ["Browser Extension", "Systems & Backend"],
+  },
+  {
+    n: "05",
     title: "PhishingCheck4U",
-    tag: "Real-Time Email Analysis Service",
-    desc: "Hosted email analysis and threat intelligence service. 15+ header features scored by rule-based ML, live AbuseIPDB + VirusTotal + WHOIS API integrations, automated IMAP polling, and an SMTP report responder. 90% accuracy at under 80ms p99 latency — deployed and serving real traffic.",
-    stack: ["Python", "FastAPI", "ML", "SQLite", "AbuseIPDB", "VirusTotal API", "IMAP/SMTP"],
+    tag: "Email Phishing Risk-Scoring API",
+    desc: "FastAPI service that scores emails with 15 detection rules: SPF, DKIM and DMARC results, Reply-To mismatch, spoofed display names, suspicious TLDs, shortened URLs, risky attachments and 25+ phishing keywords. WHOIS, AbuseIPDB and VirusTotal lookups back every verdict with a report explaining why. About 90% accuracy on 500 samples, with false positives cut 23% by iterative tuning.",
+    stack: ["Python", "FastAPI", "SQL", "AbuseIPDB", "VirusTotal API", "WHOIS"],
     href: "https://github.com/Sanskar-bot/PhishingCheck4U",
     categories: ["AI / ML", "Systems & Backend"],
   },
   {
-    n: "05",
-    title: "PassGuard",
-    tag: "Offline Browser Password Analyzer",
-    desc: "Browser extension that evaluates password strength entirely offline — zero data leaves the device. Trie-based substring search detects leet-speak wordlist matches, entropy scoring flags predictable patterns, username similarity checks catch stuffing shortcuts, and CUPP-inspired context-aware suggestions are generated from domain metadata.",
-    stack: ["JavaScript", "Chrome Extension", "Trie Search", "NLP", "CUPP", "Python"],
-    href: "https://github.com/Sanskar-bot/PassGuard",
-    categories: ["Browser Extension", "Systems & Backend"],
+    n: "06",
+    title: "VaultZero",
+    tag: "Zero-Knowledge Password Manager",
+    desc: "Password manager where the server only ever stores ciphertext. A TypeScript crypto core (Argon2id key derivation, AES-256-GCM) is shared by the browser extension and clients, behind a Node/Express/Prisma REST API with a GraphQL layer. Phishing-aware origin matching for autofill, dual-path recovery, and per-entry sharing PINs.",
+    stack: ["TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL", "GraphQL", "AES-256-GCM", "Argon2id"],
+    href: "https://github.com/Sanskar-bot/VaultZero",
+    categories: ["Full-Stack", "Browser Extension"],
   },
   {
-    n: "06",
+    n: "07",
     title: "E2E Attack Lab",
     tag: "Interactive MITM Attack Demo & Dashboard",
-    desc: "Three-act live demo of a key-substitution Man-in-the-Middle attack with a real-time React monitoring dashboard. An mitmproxy script injects mock public keys mid-handshake while the dashboard visualises the attack in real time. Built for CyberPeace Foundation as an interactive educational tool.",
-    stack: ["Python", "React", "Flask", "mitmproxy", "WebSockets", "AES-256-GCM", "RSA"],
+    desc: "Three-act live demo of a key-substitution Man-in-the-Middle attack: an mitmproxy script swaps RSA public keys mid-handshake so the attacker reads an AES-GCM encrypted chat, until fingerprint verification ends the session. A live dashboard visualises the attack in real time. Built for CyberPeace Foundation as an educational tool.",
+    stack: ["Python", "React", "Flask", "mitmproxy", "Wireshark", "AES-256-GCM", "RSA"],
     href: "https://github.com/Sanskar-bot/E2E-Encryption-Attack-Lab",
     categories: ["Full-Stack", "Systems & Backend"],
   },
   {
-    n: "07",
+    n: "08",
     title: "VaultStream",
-    tag: "E2E Encrypted Video & Image Streaming",
-    desc: "Self-hosted secure media streaming over HTTPS. AES-128-GCM with PBKDF2 key derivation encrypts raw camera frames client-side before transmission. Server-Sent Events stream live logs, and a one-click script auto-provisions SSL certificates for the local network.",
+    tag: "Encrypted Camera Streaming",
+    desc: "Self-hosted camera streaming over HTTPS. Every frame is encrypted with AES-128-GCM using a PBKDF2-HMAC-SHA256 key (100,000 iterations) before it leaves the client. Server-Sent Events stream live logs to a dashboard, and a one-click script provisions TLS certificates for the local network.",
     stack: ["Python", "Flask", "AES-128-GCM", "PBKDF2", "SSE", "HTTPS", "OpenSSL"],
     href: "https://github.com/Sanskar-bot/secure-media-encryption",
     categories: ["Full-Stack", "Systems & Backend"],
   },
   {
-    n: "08",
+    n: "09",
     title: "TaskFlow API",
-    tag: "Production-Grade REST API",
-    desc: "Scalable task management REST API modelled on enterprise service patterns. Spring Boot + PostgreSQL with JWT auth, layered Repository/Service/Controller architecture, 80%+ unit test coverage with JUnit 5, and CI/CD pipeline. Modular by design and ready to extend with RBAC, rate limiting, or event sourcing.",
-    stack: ["Java", "Spring Boot", "PostgreSQL", "JWT", "JUnit 5", "REST API", "CI/CD"],
+    tag: "Task Management REST API",
+    desc: "REST API for users and tasks built with Spring Boot and PostgreSQL: JWT authentication, flexible querying, and a layered Repository/Service/Controller design that keeps each module easy to extend.",
+    stack: ["Java", "Spring Boot", "PostgreSQL", "JWT", "REST API"],
     href: "https://github.com/Sanskar-bot/A-Task-Management-REST-API-in-Java",
     categories: ["Systems & Backend"],
-    featured: true,
   },
 ];
 
@@ -130,7 +141,7 @@ export function Projects() {
             </h2>
           </div>
           <p className="max-w-sm text-sm text-muted-foreground">
-            Full-stack apps, distributed systems, AI integrations and developer tooling — built from scratch and deployed.
+            Full-stack apps, security tools, AI integrations and browser extensions, with live demos where they are deployed.
           </p>
         </div>
 
@@ -154,14 +165,19 @@ export function Projects() {
         {/* ── Cards grid ─────────────────────────────────────── */}
         <div className="grid gap-6 md:grid-cols-2">
           {filtered.map((p) => (
-            <a
+            <div
               key={p.n}
-              href={p.href}
-              target="_blank"
-              rel="noreferrer"
               className="proj-card group relative overflow-hidden rounded-3xl glass p-8 transition-all hover:-translate-y-1"
               data-cursor="hover"
             >
+              {/* Whole card opens the repo */}
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${p.title} on GitHub`}
+                className="absolute inset-0 z-0"
+              />
               {/* Featured accent */}
               {p.featured && (
                 <span
@@ -210,7 +226,28 @@ export function Projects() {
                   </span>
                 ))}
               </div>
-            </a>
+              {/* Repo + live links */}
+              <div className="relative z-10 mt-6 flex flex-wrap gap-3 text-[11px] uppercase tracking-widest">
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  GitHub <FiArrowUpRight className="h-3 w-3" />
+                </a>
+                {p.live && (
+                  <a
+                    href={p.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground transition-transform hover:scale-105"
+                  >
+                    Live demo <FiArrowUpRight className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
+            </div>
           ))}
         </div>
 

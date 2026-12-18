@@ -3,7 +3,7 @@ import { Mail } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
 
 const socials = [
-  { icon: Mail, label: "Email", value: "sanskarphougat2004@gmail.com", href: "https://mail.google.com/mail/?view=cm&to=sanskarphougat2004@gmail.com" },
+  { icon: Mail, label: "Email", value: "sanskarphougat34@gmail.com", href: "https://mail.google.com/mail/?view=cm&to=sanskarphougat34@gmail.com" },
   { icon: FiLinkedin, label: "LinkedIn", value: "sanskar-phougat", href: "https://linkedin.com/in/sanskar-phougat" },
   { icon: FiGithub, label: "GitHub", value: "Sanskar-bot", href: "https://github.com/Sanskar-bot" },
   { icon: SiLeetcode, label: "LeetCode", value: "Sanskar_Phougat", href: "https://leetcode.com/u/Sanskar_Phougat/" },
@@ -21,8 +21,8 @@ export function Contact() {
         <h2 className="text-5xl font-bold leading-tight sm:text-7xl">Let's <span className="text-gradient">connect.</span></h2>
         <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Open to full-time SDE roles, internships and interesting engineering collaborations. The fastest way to reach me is email.</p>
 
-        <a href="https://mail.google.com/mail/?view=cm&to=sanskarphougat2004@gmail.com" target="_blank" rel="noreferrer" className="mt-10 inline-block rounded-full bg-primary px-10 py-5 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105" style={{ boxShadow: "var(--shadow-neon)" }}>
-          sanskarphougat2004@gmail.com →
+        <a href="https://mail.google.com/mail/?view=cm&to=sanskarphougat34@gmail.com" target="_blank" rel="noreferrer" className="mt-10 inline-block rounded-full bg-primary px-10 py-5 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105" style={{ boxShadow: "var(--shadow-neon)" }}>
+          sanskarphougat34@gmail.com →
         </a>
 
         <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -210,7 +210,7 @@ const JOURNEY = [
   {
     num: "01",
     title: "Electronics & Communication Engineering",
-    period: "2022 — Present",
+    period: "2023 — Present",
     icon: Cpu,
     color: CYAN,
     story:
@@ -220,7 +220,7 @@ const JOURNEY = [
   {
     num: "02",
     title: "Networking Fundamentals",
-    period: "2022 — 2023",
+    period: "2023",
     icon: Wifi,
     color: GREEN,
     story:
@@ -260,17 +260,17 @@ const JOURNEY = [
   {
     num: "06",
     title: "Healthcare Security Research",
-    period: "2024",
+    period: "2026",
     icon: Activity,
     color: GREEN,
     story:
-      "The AIIMS research internship. Healthcare data is terrifying from a security perspective — sensitive records, legacy systems, complex org structures, and real consequences for breaches. I spent weeks mapping the threat surface before writing any code.",
+      "My research internship at CyberPeace Foundation, including a case study of the 2022 AIIMS Delhi ransomware attack. Healthcare data is terrifying from a security perspective — sensitive records, legacy systems, complex org structures, and real consequences for breaches. That research shaped how I designed MedVault.",
     lesson: "Security isn't just about technical controls. It's about understanding human systems too.",
   },
   {
     num: "07",
     title: "Building Security Tools",
-    period: "2024 — 2025",
+    period: "2025 — 2026",
     icon: Code2,
     color: CYAN,
     story:
@@ -280,12 +280,42 @@ const JOURNEY = [
   {
     num: "08",
     title: "VaultZero",
-    period: "2025 — Present",
+    period: "2024 — 2025",
     icon: Key,
     color: PURPLE,
     story:
       "My own password manager. Not because the world needs one — it doesn't — but because I needed to understand every layer of storing secrets properly. Zero-knowledge encryption. TypeScript. A product I'd actually trust with my own data.",
     lesson: "Build what you'd use. Trust yourself enough to build it properly.",
+  },
+  {
+    num: "09",
+    title: "MedVault",
+    period: "2025 — 2026",
+    icon: Activity,
+    color: GREEN,
+    story:
+      "A zero-trust medical records platform: the server stores only ciphertext, doctors get consent-based, time-limited access, and every action is audit-logged. Then I added Hindi/English voice dictation with Faster-Whisper and a local LLM, plus a grounding check that throws away anything the doctor didn't actually say. A security review of my own code found 25 issues, including an IDOR. 200+ tests keep them fixed.",
+    lesson: "Trust the format, verify the content. An LLM's JSON can be perfectly valid and still wrong.",
+  },
+  {
+    num: "10",
+    title: "Claude Certified Developer",
+    period: "Dec 2026",
+    icon: Brain,
+    color: PURPLE,
+    story:
+      "Passed Anthropic's proctored Claude Certified Developer – Foundations exam: the Claude API, tool use, MCP, agents, context engineering and prompt-injection defense. I use Claude Code every day, so this was about understanding the platform properly, not just using it.",
+    lesson: "Using a tool daily and understanding how it works are two different things. Get both.",
+  },
+  {
+    num: "11",
+    title: "Gatepass",
+    period: "Dec 2026",
+    icon: Zap,
+    color: CYAN,
+    story:
+      "A ticket booking system built test-first for Incubyte's TDD kata, in two days, with AI coding agents working under rules I wrote. A 20-thread test sold 7 tickets for 5 seats; one conditional SQL UPDATE fixed it. 149 backend tests, 39 frontend tests, live on Vercel. I documented exactly which parts the AI wrote.",
+    lesson: "With AI writing code, my job moved to the process: clear rules, real tests, honest history.",
   },
 ];
 
@@ -468,7 +498,7 @@ function RecruiterSnapshot() {
           <span className="text-[10px] uppercase tracking-widest block mb-3 font-semibold" style={{ color: GREEN }}>// Core Identity</span>
           <div className="space-y-2">
             <div><span style={{ color: DIM }}>Name:</span> <span className="text-foreground font-semibold">Sanskar Phougat</span></div>
-            <div><span style={{ color: DIM }}>Degree:</span> <span className="text-foreground">B.Tech ECE (JIIT '26)</span></div>
+            <div><span style={{ color: DIM }}>Degree:</span> <span className="text-foreground">B.Tech ECE (JIIT '27)</span></div>
             <div><span style={{ color: DIM }}>Learning:</span> <span className="text-foreground">Build-first, project-driven</span></div>
           </div>
         </div>
@@ -576,6 +606,10 @@ function PersonalTimeline() {
     { label: "Building Projects", desc: "Transitioned to active engineering: built attack labs, secure scrapers, and secure health systems." },
     { label: "Applied Cryptography", desc: "Deep study of ECDH, AES-256-GCM, and designing hybrid encryption wrapper systems." },
     { label: "VaultZero", desc: "Building a zero-knowledge password manager in TypeScript: Argon2id key derivation, AES-256-GCM client-side encryption, phishing-aware autofill, dual-path recovery, and per-entry sharing PINs — designed so the server can never read what it stores." },
+    { label: "CyberPeace Foundation", desc: "Research intern from May 2026: AIIMS ransomware case study, network protocols, and shipped PassGuard, Clarifact and the E2E Attack Lab." },
+    { label: "MedVault", desc: "Zero-trust medical records with voice dictation, a grounding check on LLM output, 25 security fixes and 200+ tests." },
+    { label: "Claude Certified Developer", desc: "Passed Anthropic's Claude Certified Developer – Foundations exam in December 2026." },
+    { label: "Gatepass", desc: "Test-first ticket booking system with AI agents under my rules: 149 backend tests, live on Vercel." },
     { label: "Future Goals", desc: "Bridge the gap between theoretical research and production systems engineering." },
   ];
 
@@ -653,6 +687,7 @@ function CurrentlyExploring() {
   const list = [
     { area: "Zero Knowledge Systems", status: "Active Research", progress: "Understanding zk-SNARKs & algebraic circuits" },
     { area: "Modern Cryptography", status: "Active Study", progress: "Hybrid key wrapping, post-quantum candidates" },
+    { area: "AI-Assisted Engineering", status: "Building", progress: "Claude Code, agent workflows, MCP and prompt-injection defense" },
     { area: "Secure Authentication", status: "Building", progress: "WebAuthn passkeys, FIDO2 flows, device binding" },
     { area: "Browser Security", status: "Experimenting", progress: "Exploiting CSP bypasses, origin models, DOM XSS" },
     { area: "Offensive Security", status: "Practicing", progress: "TryHackMe advanced rooms, Active Directory, binary exploitation" },
@@ -755,7 +790,7 @@ function WorkWithMe() {
             What I'm Looking For
           </h4>
           <ul className="space-y-2.5 text-xs text-muted-foreground">
-            <li><span className="text-foreground">Internship Roles</span> — security engineering, backend dev, or research placements</li>
+            <li><span className="text-foreground">Full-time & Internship Roles</span> — software engineering, backend, security or AI engineering</li>
             <li><span className="text-foreground">Open Source Work</span> — contributing to security tools, protocols, privacy tech</li>
             <li><span className="text-foreground">Security-focused Teams</span> — engineering teams prioritizing architectural security</li>
             <li><span className="text-foreground">Intense Technical Problems</span> — low-level, cryptographically heavy, or protocol challenges</li>
@@ -766,7 +801,7 @@ function WorkWithMe() {
       {/* Action Button */}
       <div className="mt-8 flex justify-center">
         <a
-          href="https://mail.google.com/mail/?view=cm&to=sanskarphougat2004@gmail.com"
+          href="https://mail.google.com/mail/?view=cm&to=sanskarphougat34@gmail.com"
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center justify-center h-12 rounded-full bg-primary px-6 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105"
@@ -937,10 +972,11 @@ function IntroSection() {
           <TerminalBlock label="~/identity.json" accent={GREEN}>
             <div className="space-y-3 text-[10px]" style={{ fontFamily: MONO }}>
               {[
-                ["role", '"ECE Student, JIIT Noida"'],
+                ["role", '"Final-year ECE, JIIT Noida"'],
                 ["focus", '"Cybersecurity & Crypto"'],
                 ["intern", '"CyberPeace Foundation"'],
                 ["rank", '"TryHackMe Top 15%"'],
+                ["cert", '"Claude Certified Developer"'],
                 ["mode", '"Build-first learner"'],
               ].map(([k, v]) => (
                 <div key={k} className="flex gap-2">
@@ -1260,7 +1296,7 @@ function ProjectsSection() {
     {
       icon: Activity,
       title: "AIIMS Healthcare Security Research",
-      tag: "Research Internship",
+      tag: "CyberPeace Research Internship",
       color: CYAN,
       why: "Healthcare security is underserved: sensitive records, legacy infrastructure, and real human stakes.",
       what: "Spent weeks threat modeling before writing code, mapping how info flows through systems to expose systemic trust gaps.",
@@ -1274,6 +1310,15 @@ function ProjectsSection() {
       why: "I wanted Google Password Manager's seamlessness, but with a guarantee Google can't make: the server only ever sees ciphertext. Every design decision followed from that single constraint.",
       what: "Argon2id derives the vault key locally each session — the master password never leaves the device. AES-256-GCM encrypts every entry client-side. A phishing-aware browser extension verifies the autofill origin before releasing credentials. Dual-path recovery (master password or a one-time recovery key) covers the forgotten-password case while keeping the zero-knowledge guarantee intact. The feature I'm most proud of: per-entry sharing PINs — a way to let someone use a saved login on your unlocked device without ever seeing the real password.",
       learned: "Designing around a single hard guarantee — server blindness — eliminates entire classes of architectural decisions and forces you to own every trust boundary yourself.",
+    },
+    {
+      icon: Zap,
+      title: "Gatepass",
+      tag: "TDD Kata · Live",
+      color: GREEN,
+      why: "Incubyte's ticket-booking TDD kata, and my first real test of building with AI agents under strict rules.",
+      what: "I wrote the plan and the rules (a red must fail on an assertion, commit right after the test run, never rewrite history), chose the stack, and reviewed every milestone. The agents wrote most of the code. A 20-thread concurrency test exposed an overbooking race that one atomic UPDATE fixed.",
+      learned: "The history only meant something after I set clear rules. An honest, fast history explained in the README beats a faked slow one.",
     },
   ];
 

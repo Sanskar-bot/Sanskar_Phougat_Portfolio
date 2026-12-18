@@ -27,14 +27,14 @@ export function About() {
         </h2>
         <div className="mt-12 grid gap-12 md:grid-cols-2">
           <div className="space-y-5 text-muted-foreground">
-            <p className="about-line">I'm a pre-final year B.Tech ECE student at <span className="text-foreground">JIIT Noida</span>, focused on full-stack engineering, system design and building developer tooling.</p>
-            <p className="about-line">Currently a Software Engineering Intern at <span className="text-foreground">CyberPeace Foundation</span>, where I architect and ship production features across the web stack.</p>
-            <p className="about-line">I design systems end-to-end — from distributed REST APIs and zero-knowledge backends to AI-powered browser extensions — with a bias for clean architecture and real-world impact.</p>
+            <p className="about-line">I'm a final-year B.Tech ECE student at <span className="text-foreground">JIIT Noida</span> (graduating June 2027), focused on backend engineering, application security and LLM applications.</p>
+            <p className="about-line">As a Research Intern at <span className="text-foreground">CyberPeace Foundation</span> I researched healthcare cyberattacks like the 2022 AIIMS Delhi ransomware incident, and shipped PassGuard, Clarifact and the E2E Encryption Attack Lab end to end.</p>
+            <p className="about-line">I design systems end to end, from tested REST APIs and zero-knowledge backends to AI-powered browser extensions. I'm a Claude Certified Developer (Anthropic) and I teach Python, Git and DSA workshops as Technical Head of the AI Tronics Society.</p>
           </div>
           <div className="about-line space-y-4">
-            <div className="glass rounded-2xl p-6"><p className="text-xs uppercase tracking-widest text-muted-foreground">Focus</p><p className="mt-2 font-semibold">Full-Stack Engineering · System Design · Developer Tooling</p></div>
-            <div className="glass rounded-2xl p-6"><p className="text-xs uppercase tracking-widest text-muted-foreground">Currently</p><p className="mt-2 font-semibold">SWE Intern @ CyberPeace Foundation</p><p className="mt-1 text-sm text-muted-foreground">Building VaultZero (E2E-encrypted password manager) & Clarifact (AI fact-checker extension)</p></div>
-            <div className="glass rounded-2xl p-6"><p className="text-xs uppercase tracking-widest text-muted-foreground">Education</p><p className="mt-2 font-semibold">B.Tech ECE, JIIT Noida — Class of 2026</p></div>
+            <div className="glass rounded-2xl p-6"><p className="text-xs uppercase tracking-widest text-muted-foreground">Focus</p><p className="mt-2 font-semibold">Backend Engineering · Application Security · LLM Applications</p></div>
+            <div className="glass rounded-2xl p-6"><p className="text-xs uppercase tracking-widest text-muted-foreground">Currently</p><p className="mt-2 font-semibold">Open to SDE, backend and security roles</p><p className="mt-1 text-sm text-muted-foreground">Latest: Gatepass, a tested FastAPI + React booking system, live on Vercel</p></div>
+            <div className="glass rounded-2xl p-6"><p className="text-xs uppercase tracking-widest text-muted-foreground">Education</p><p className="mt-2 font-semibold">B.Tech ECE, JIIT Noida — Class of 2027</p></div>
           </div>
         </div>
       </div>
