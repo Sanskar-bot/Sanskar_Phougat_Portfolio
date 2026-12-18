@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="Sanskar Phougat — security engineering portfolio">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#e8eef3" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="340" rx="14" fill="#0b1117"/>
+  <rect x="760" y="0" width="520" height="340" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="1279" height="339" rx="14" fill="none" stroke="#e8eef3" stroke-opacity="0.09"/>
+  <g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15" fill="#9aa8b5" letter-spacing="0.5">
+    <text x="64" y="78">Security engineering — Noida, India</text>
+  </g>
+  <g font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" fill="#e8eef3" letter-spacing="-2">
+    <text x="60" y="176" font-size="88">Sanskar Phougat<tspan fill="#72b6a8">.</tspan></text>
+  </g>
+  <g font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#c9d3dc">
+    <text x="64" y="232">I build software that has to keep secrets — and then try to break it.</text>
+  </g>
+  <line x1="64" y1="270" x2="1216" y2="270" stroke="#e8eef3" stroke-opacity="0.09"/>
+  <g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" fill="#9aa8b5">
+    <text x="64" y="302" xml:space="preserve"><tspan fill="#72b6a8">01</tspan>  Work   <tspan fill="#72b6a8">02</tspan>  Experience   <tspan fill="#72b6a8">03</tspan>  Toolkit   <tspan fill="#72b6a8">04</tspan>  About   <tspan fill="#72b6a8">05</tspan>  Contact</text>
+    <text x="1216" y="302" text-anchor="end" fill="#c3a16d">sanskarphougat.vercel.app</text>
+  </g>
+</svg>

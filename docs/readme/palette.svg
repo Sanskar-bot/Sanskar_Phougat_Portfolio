@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="Colour palette for dark and light themes">
+  <style>
+    .t { font-family: 'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .m { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 13px; }
+  </style>
+  <!-- Dark -->
+  <rect x="0" y="0" width="640" height="300" rx="14" fill="#0b1117"/>
+  <text x="32" y="44" class="t" font-size="18" font-weight="600" fill="#e8eef3">Dark · default</text>
+  <g class="m" fill="#9aa8b5">
+    <rect x="32" y="72" width="104" height="104" rx="8" fill="#0b1117" stroke="#e8eef3" stroke-opacity="0.16"/><text x="32" y="200" fill="#e8eef3">Background</text><text x="32" y="220">#0B1117</text>
+    <rect x="152" y="72" width="104" height="104" rx="8" fill="#131d26" stroke="#e8eef3" stroke-opacity="0.09"/><text x="152" y="200" fill="#e8eef3">Surface</text><text x="152" y="220">#131D26</text>
+    <rect x="272" y="72" width="104" height="104" rx="8" fill="#e8eef3"/><text x="272" y="200" fill="#e8eef3">Text</text><text x="272" y="220">#E8EEF3</text>
+    <rect x="392" y="72" width="104" height="104" rx="8" fill="#72b6a8"/><text x="392" y="200" fill="#e8eef3">Teal accent</text><text x="392" y="220">#72B6A8</text>
+    <rect x="512" y="72" width="96" height="104" rx="8" fill="#c3a16d"/><text x="512" y="200" fill="#e8eef3">Amber</text><text x="512" y="220">#C3A16D</text>
+  </g>
+  <text x="32" y="266" class="m" fill="#9aa8b5">Amber is reserved for trust boundaries.</text>
+  <!-- Light -->
+  <rect x="640" y="0" width="640" height="300" rx="14" fill="#f4f6f8"/>
+  <text x="672" y="44" class="t" font-size="18" font-weight="600" fill="#18232d">Light</text>
+  <g class="m" fill="#56636f">
+    <rect x="672" y="72" width="104" height="104" rx="8" fill="#f4f6f8" stroke="#18232d" stroke-opacity="0.16"/><text x="672" y="200" fill="#18232d">Background</text><text x="672" y="220">#F4F6F8</text>
+    <rect x="792" y="72" width="104" height="104" rx="8" fill="#ffffff" stroke="#18232d" stroke-opacity="0.10"/><text x="792" y="200" fill="#18232d">Surface</text><text x="792" y="220">#FFFFFF</text>
+    <rect x="912" y="72" width="104" height="104" rx="8" fill="#18232d"/><text x="912" y="200" fill="#18232d">Text</text><text x="912" y="220">#18232D</text>
+    <rect x="1032" y="72" width="104" height="104" rx="8" fill="#28796f"/><text x="1032" y="200" fill="#18232d">Teal accent</text><text x="1032" y="220">#28796F</text>
+    <rect x="1152" y="72" width="96" height="104" rx="8" fill="#87683b"/><text x="1152" y="200" fill="#18232d">Amber</text><text x="1152" y="220">#87683B</text>
+  </g>
+  <text x="672" y="266" class="m" fill="#56636f">Same roles, re-tuned for a bright background.</text>
+</svg>
