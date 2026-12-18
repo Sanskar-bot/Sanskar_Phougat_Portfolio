@@ -24,8 +24,8 @@ function Index() {
       <Navbar />
       <Hero />
       <About />
-      <Skills />
       <Projects />
+      <Skills />
       <Credentials />
       <Contact />
     </main>

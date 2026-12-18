@@ -153,8 +153,8 @@ export function Navbar() {
           {[
             { label: "Home",     hash: "#home",     id: "home"     },
             { label: "About",    hash: "#about",    id: "about"    },
-            { label: "Skills",   hash: "#skills",   id: "skills"   },
             { label: "Projects", hash: "#projects", id: "projects" },
+            { label: "Skills",   hash: "#skills",   id: "skills"   },
             { label: "Credentials", hash: "#credentials", id: "credentials" },
             { label: "Contact",  hash: "#contact",  id: "contact"  },
           ].map(({ label, hash, id }) => {
@@ -288,8 +288,8 @@ export function Navbar() {
               {[
                 { label: "Home",     hash: "#home",     id: "home"     },
                 { label: "About",    hash: "#about",    id: "about"    },
-                { label: "Skills",   hash: "#skills",   id: "skills"   },
                 { label: "Projects", hash: "#projects", id: "projects" },
+                { label: "Skills",   hash: "#skills",   id: "skills"   },
                 { label: "Credentials", hash: "#credentials", id: "credentials" },
                 { label: "Contact",  hash: "#contact",  id: "contact"  },
               ].map(({ label, hash, id }) => {
