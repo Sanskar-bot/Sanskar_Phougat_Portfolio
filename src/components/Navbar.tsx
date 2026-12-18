@@ -5,7 +5,7 @@ import { Home } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 // Section IDs in document order
-const SECTIONS = ["home", "about", "skills", "projects", "contact"] as const;
+const SECTIONS = ["home", "about", "projects", "skills", "certifications", "contact"] as const;
 type SectionId = (typeof SECTIONS)[number];
 
 /** Track which section is currently in view using IntersectionObserver */
@@ -153,8 +153,9 @@ export function Navbar() {
           {[
             { label: "Home",     hash: "#home",     id: "home"     },
             { label: "About",    hash: "#about",    id: "about"    },
-            { label: "Skills",   hash: "#skills",   id: "skills"   },
             { label: "Projects", hash: "#projects", id: "projects" },
+            { label: "Skills",   hash: "#skills",   id: "skills"   },
+            { label: "Certs",    hash: "#certifications", id: "certifications" },
             { label: "Contact",  hash: "#contact",  id: "contact"  },
           ].map(({ label, hash, id }) => {
             const isActive = !isSubPage && activeSection === id;
@@ -287,8 +288,9 @@ export function Navbar() {
               {[
                 { label: "Home",     hash: "#home",     id: "home"     },
                 { label: "About",    hash: "#about",    id: "about"    },
-                { label: "Skills",   hash: "#skills",   id: "skills"   },
                 { label: "Projects", hash: "#projects", id: "projects" },
+                { label: "Skills",   hash: "#skills",   id: "skills"   },
+                { label: "Certs",    hash: "#certifications", id: "certifications" },
                 { label: "Contact",  hash: "#contact",  id: "contact"  },
               ].map(({ label, hash, id }) => {
                 const isActive = !isSubPage && activeSection === id;

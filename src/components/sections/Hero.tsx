@@ -26,8 +26,8 @@ export function Hero() {
           </h1>
 
           <p className="hero-sub mt-8 max-w-xl text-base text-muted-foreground sm:text-lg">
-            Software engineer building scalable full-stack systems, developer tooling,
-            and AI-powered products — from distributed backends to polished web apps.
+            Software development engineer building tested, deployed full-stack systems —
+            FastAPI and PostgreSQL backends, React frontends, security tooling and AI integrations.
           </p>
 
           <div className="hero-cta mt-10 flex flex-wrap items-center gap-4">
@@ -51,20 +51,20 @@ export function Hero() {
             style={{ maxWidth: "28rem" }}
           >
             <div>
-              <p className="text-2xl font-bold text-foreground">10+</p>
-              <p className="mt-1">Projects shipped</p>
+              <p className="text-2xl font-bold text-foreground">Claude</p>
+              <p className="mt-1">Certified Developer</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-foreground">5+</p>
-              <p className="mt-1">Languages mastered</p>
+              <p className="text-2xl font-bold text-foreground">107</p>
+              <p className="mt-1">LeetCode solved</p>
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">CyberPeace</p>
-              <p className="mt-1">Engineering intern</p>
+              <p className="mt-1">Research intern</p>
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">JIIT</p>
-              <p className="mt-1">B.Tech ECE '26</p>
+              <p className="mt-1">B.Tech ECE '27</p>
             </div>
           </div>
         </div>

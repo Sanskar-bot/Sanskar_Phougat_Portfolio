@@ -10,23 +10,31 @@ const GREEN = "var(--neon-green)";
 const groups = [
   {
     label: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "Java", "C/C++", "Rust", "Bash", "SQL"],
-  },
-  {
-    label: "Frontend",
-    items: ["React", "Next.js", "Vite", "Tailwind CSS", "Framer Motion", "GSAP", "Three.js", "HTML/CSS"],
+    items: ["Python", "SQL", "TypeScript", "JavaScript", "Java", "C/C++"],
   },
   {
     label: "Backend & APIs",
-    items: ["Node.js", "Express", "Spring Boot", "FastAPI", "Flask", "REST API", "GraphQL", "WebSockets"],
+    items: ["FastAPI", "Flask", "Node.js", "Express", "Spring Boot", "REST API", "GraphQL", "SQLAlchemy", "JWT Auth"],
   },
   {
-    label: "Databases & Storage",
-    items: ["PostgreSQL", "MySQL", "SQLite", "Prisma ORM", "Redis", "S3"],
+    label: "Frontend",
+    items: ["React", "Next.js", "Vite", "Tailwind CSS", "Framer Motion", "GSAP", "Three.js", "Chrome Extensions (MV3)"],
   },
   {
-    label: "Infra, DevOps & Tools",
-    items: ["Docker", "AWS", "Linux", "Git", "GitHub Actions", "Nginx", "Vite", "Jest"],
+    label: "Databases",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Prisma ORM", "Query-Plan Tuning"],
+  },
+  {
+    label: "Testing, DevOps & Cloud",
+    items: ["pytest", "Vitest", "Docker", "AWS EC2", "GitHub Actions CI/CD", "Vercel", "Render", "Git"],
+  },
+  {
+    label: "Security & Cryptography",
+    items: ["OWASP Top 10", "Access Control", "AES-GCM", "RSA", "Argon2id", "TLS", "Burp Suite", "Wireshark", "mitmproxy"],
+  },
+  {
+    label: "AI & Claude Platform",
+    items: ["Claude API", "Tool Use", "MCP", "Claude Code", "Prompt Engineering", "AWS Bedrock", "Ollama", "Faster-Whisper"],
   },
 ];
 

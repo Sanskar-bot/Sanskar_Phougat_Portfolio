@@ -468,7 +468,7 @@ function RecruiterSnapshot() {
           <span className="text-[10px] uppercase tracking-widest block mb-3 font-semibold" style={{ color: GREEN }}>// Core Identity</span>
           <div className="space-y-2">
             <div><span style={{ color: DIM }}>Name:</span> <span className="text-foreground font-semibold">Sanskar Phougat</span></div>
-            <div><span style={{ color: DIM }}>Degree:</span> <span className="text-foreground">B.Tech ECE (JIIT '26)</span></div>
+            <div><span style={{ color: DIM }}>Degree:</span> <span className="text-foreground">B.Tech ECE (JIIT '27)</span></div>
             <div><span style={{ color: DIM }}>Learning:</span> <span className="text-foreground">Build-first, project-driven</span></div>
           </div>
         </div>
