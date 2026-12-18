@@ -1,41 +1,54 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
-
-gsap.registerPlugin(ScrollTrigger);
+import { Link } from "@tanstack/react-router";
+import { Reveal } from "@/components/Reveal";
+import { SectionHead } from "@/components/SectionHead";
 
 export function About() {
-  const ref = useRef<HTMLElement>(null);
-
-  useGSAP(() => {
-    gsap.from(".about-line", {
-      y: 40, opacity: 0, stagger: 0.08, duration: 0.8, ease: "power3.out",
-      scrollTrigger: { trigger: ref.current, start: "top 70%" },
-    });
-  }, { scope: ref });
-
   return (
-    <section id="about" ref={ref} className="relative py-32">
-      <div className="mx-auto max-w-5xl px-6">
-        <div className="about-line mb-8 flex items-center gap-3">
-          <span className="h-px w-6 bg-primary opacity-70" />
-          <span className="text-xs uppercase tracking-[0.4em] text-primary">Whoami</span>
-        </div>
-        <h2 className="about-line text-4xl font-bold leading-tight sm:text-6xl">
-          I build things that <span className="text-gradient">scale and last.</span>
-        </h2>
-        <div className="mt-12 grid gap-12 md:grid-cols-2">
-          <div className="space-y-5 text-muted-foreground">
-            <p className="about-line">I'm a final-year B.Tech ECE student at <span className="text-foreground">JIIT Noida</span> (graduating June 2027), focused on backend engineering, application security and LLM applications.</p>
-            <p className="about-line">As a Research Intern at <span className="text-foreground">CyberPeace Foundation</span> I researched healthcare cyberattacks like the 2022 AIIMS Delhi ransomware incident, and shipped PassGuard, Clarifact and the E2E Encryption Attack Lab end to end.</p>
-            <p className="about-line">I design systems end to end, from tested REST APIs and zero-knowledge backends to AI-powered browser extensions. I'm a Claude Certified Developer (Anthropic) and I teach Python, Git and DSA workshops as Technical Head of the AI Tronics Society.</p>
-          </div>
-          <div className="about-line space-y-4">
-            <div className="glass rounded-2xl p-6"><p className="text-xs uppercase tracking-widest text-muted-foreground">Focus</p><p className="mt-2 font-semibold">Backend Engineering · Application Security · LLM Applications</p></div>
-            <div className="glass rounded-2xl p-6"><p className="text-xs uppercase tracking-widest text-muted-foreground">Currently</p><p className="mt-2 font-semibold">Open to SDE, backend and security roles</p><p className="mt-1 text-sm text-muted-foreground">Latest: Gatepass, a tested FastAPI + React booking system, live on Vercel</p></div>
-            <div className="glass rounded-2xl p-6"><p className="text-xs uppercase tracking-widest text-muted-foreground">Education</p><p className="mt-2 font-semibold">B.Tech ECE, JIIT Noida — Class of 2027</p></div>
-          </div>
+    <section id="about" aria-labelledby="about-title" className="py-20 md:py-28">
+      <div className="wrap">
+        <SectionHead id="about" index="04" title="About" />
+
+        <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:gap-8">
+          <Reveal className="md:col-span-5">
+            <blockquote className="border-l-2 border-teal pl-5">
+              <p className="text-[24px] leading-[1.35] text-fg sm:text-[28px]">
+                Every protocol is a trust model. Security is what happens when you take that seriously.
+              </p>
+            </blockquote>
+          </Reveal>
+
+          <Reveal className="space-y-5 text-[17px] leading-[1.7] text-fg-2 md:col-span-6 md:col-start-7" delay={60}>
+            <p>
+              I’m a final-year Electronics and Communication Engineering student at JIIT Noida. Studying networks, I kept
+              noticing the assumptions underneath: TCP trusts that an endpoint is who it claims to be, DNS trusts its
+              resolvers. That curiosity turned into security work.
+            </p>
+            <p>
+              I learn by building the thing and then attacking it. A review of my own medical-records platform turned up 25
+              issues, an IDOR among them; the fixes now sit behind 200+ tests. At CyberPeace Foundation I’ve researched how real
+              attacks happen and turned that into tools and write-ups.
+            </p>
+            <p>
+              I also teach — Python, Git and cryptography workshops for students at JIIT — because explaining something
+              is the fastest way to find out whether I really understand it.
+            </p>
+
+            <div className="grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
+              <div>
+                <p className="label">Looking for</p>
+                <p className="mt-2 text-[15px] text-fg">
+                  Entry-level roles and internships in application security, security engineering and backend.
+                </p>
+              </div>
+              <div>
+                <p className="label">The longer version</p>
+                <Link to="/story" className="link mt-2 inline-flex items-center gap-1.5 text-[15px]">
+                  Read the story
+                  <span aria-hidden="true" className="nudge">→</span>
+                </Link>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

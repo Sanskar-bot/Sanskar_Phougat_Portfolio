@@ -1,337 +1,244 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { motion, AnimatePresence } from "framer-motion";
-import { Home } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
+import { SECTIONS, SITE } from "@/lib/site";
 
-// Section IDs in document order
-const SECTIONS = ["home", "about", "skills", "projects", "contact"] as const;
-type SectionId = (typeof SECTIONS)[number];
+type SectionId = (typeof SECTIONS)[number]["id"];
 
-/** Track which section is currently in view using IntersectionObserver */
-function useActiveSection(): SectionId | null {
+/** Which home-page section is under the reading line (40% down the viewport). */
+function useActiveSection(enabled: boolean): SectionId | null {
   const [active, setActive] = useState<SectionId | null>(null);
 
   useEffect(() => {
-    const obs = new IntersectionObserver(
+    if (!enabled) {
+      setActive(null);
+      return;
+    }
+    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
       (entries) => {
-        // Pick the first intersecting entry (topmost in viewport)
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          setActive(visible[0].target.id as SectionId);
-        }
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id as SectionId);
       },
-      { threshold: 0.3, rootMargin: "-80px 0px -20% 0px" }
+      { rootMargin: "-40% 0px -55% 0px" },
     );
-
-    SECTIONS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) obs.observe(el);
-    });
-
-    return () => obs.disconnect();
-  }, []);
+    els.forEach((el) => io.observe(el));
+    const onTop = () => window.scrollY < 200 && setActive(null);
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onTop);
+    };
+  }, [enabled]);
 
   return active;
 }
 
-export function Navbar() {
-  const [scrolled,   setScrolled]   = useState(false);
-  const [modalOpen,  setModalOpen]  = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const { location } = useRouterState();
-  const isTimelinePage = location.pathname === "/timeline";
-  const isStoryPage    = location.pathname === "/story";
-  const isSubPage      = isTimelinePage || isStoryPage;
-
-  // Only track active section on the homepage (not on sub-pages)
-  const activeSection = useActiveSection();
-
+/** Hide the bar while reading downwards; bring it back on any upward scroll. */
+function useHideOnScroll() {
+  const [hidden, setHidden] = useState(false);
+  const [elevated, setElevated] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", onScroll);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setElevated(y > 8);
+      if (Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 240);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  return { hidden, elevated };
+}
 
+function ResumeLink({ className = "", onClick }: { className?: string; onClick?: () => void }) {
+  return (
+    <a href={SITE.resume.href} download={SITE.resume.filename} className={className} onClick={onClick}>
+      Résumé
+      <svg viewBox="0 0 16 16" className="nudge nudge-down h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </a>
+  );
+}
+
+export function Navbar() {
+  const { location } = useRouterState();
+  const onHome = location.pathname === "/";
+  const active = useActiveSection(onHome);
+  const { hidden, elevated } = useHideOnScroll();
+  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const firstLink = useRef<HTMLAnchorElement>(null);
+
+  // Close the menu on navigation.
+  useEffect(() => setOpen(false), [location.pathname, location.hash]);
+
+  // Mobile menu: lock scroll, Esc to close, focus in, focus back out.
   useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setModalOpen(document.body.style.overflow === "hidden");
-    });
-    observer.observe(document.body, { attributes: true, attributeFilter: ["style"] });
-    return () => observer.disconnect();
-  }, []);
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    firstLink.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    const btn = menuButton.current;
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+      btn?.focus();
+    };
+  }, [open]);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
-
-  const anchor = (hash: string) => (isSubPage ? `/${hash}` : hash);
-
-  const navColor = (sectionId: string) => {
-    if (isSubPage) return ""; // On sub-pages don't highlight anchor items
-    return activeSection === sectionId ? "var(--primary)" : "";
-  };
+  const routeLinkCls = (isActive: boolean) =>
+    `transition-colors duration-150 hover:text-fg ${isActive ? "text-fg" : "text-fg-2"}`;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass py-3" : "py-6"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 transition-transform duration-300"
+      style={{
+        transform: hidden && !open ? "translateY(-100%)" : "none",
+        transitionTimingFunction: "var(--ease-out)",
+      }}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6">
-
-        {/* ── Logo area ─────────────────────────────────────────────────────── */}
-        <div className="flex items-center gap-2.5">
-          {/* Theme toggle — leftmost */}
-          <ThemeToggle />
-
-          <Link to="/story" aria-label="Personal story">
-            <motion.div
-              className="relative flex h-9 w-9 items-center justify-center rounded-lg overflow-hidden"
-              style={{
-                background: "var(--nav-logo-bg)",
-                border: "1px solid color-mix(in oklch, var(--neon-cyan) 22%, transparent)",
-              }}
-              whileHover="hover"
-              whileTap={{ scale: 0.93 }}
-              initial="idle"
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-[4px] focus:bg-teal focus:px-3 focus:py-2 focus:text-[14px] focus:text-[var(--accent-1-ink)]"
+      >
+        Skip to content
+      </a>
+      <div
+        className="border-b transition-colors duration-200"
+        style={{
+          background: elevated || open ? "color-mix(in srgb, var(--bg) 94%, transparent)" : "transparent",
+          borderColor: elevated || open ? "var(--line)" : "transparent",
+          backdropFilter: elevated ? "saturate(1.2) blur(10px)" : "none",
+        }}
+      >
+        <nav className="wrap flex h-16 items-center justify-between gap-6" aria-label="Primary">
+          {/* Identity */}
+          <Link to="/" hash="" className="group flex items-center gap-3" aria-label="Sanskar Phougat, home">
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-line-strong font-mono text-[12px] font-medium text-fg transition-colors duration-150 group-hover:border-teal group-hover:text-teal"
+              aria-hidden="true"
             >
-              {/* Glow ring */}
-              <motion.div
-                className="pointer-events-none absolute inset-0 rounded-lg"
-                style={{
-                  boxShadow: "0 0 18px color-mix(in oklch, var(--neon-cyan) 45%, transparent), inset 0 0 12px color-mix(in oklch, var(--neon-cyan) 15%, transparent)",
-                }}
-                variants={{ idle: { opacity: 0 }, hover: { opacity: 1 } }}
-                transition={{ duration: 0.25 }}
-              />
-              {/* Scan-line sweep */}
-              <motion.div
-                className="pointer-events-none absolute left-0 right-0 h-px"
-                style={{
-                  background: "linear-gradient(90deg, transparent, color-mix(in oklch, var(--neon-cyan) 70%, transparent), transparent)",
-                  top: "50%",
-                }}
-                variants={{ idle: { scaleX: 0, opacity: 0 }, hover: { scaleX: 1, opacity: 1 } }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              />
-              {/* Top accent line */}
-              <div
-                className="absolute top-0 left-0 right-0 h-px"
-                style={{ background: "linear-gradient(90deg, transparent, color-mix(in oklch, var(--neon-cyan) 55%, transparent), transparent)" }}
-              />
-              {/* Home icon */}
-              <motion.div
-                variants={{
-                  idle:  { color: "var(--muted-foreground)", filter: "drop-shadow(0 0 0px transparent)" },
-                  hover: { color: "var(--neon-cyan)",        filter: "drop-shadow(0 0 6px var(--neon-cyan))" },
-                }}
-                transition={{ duration: 0.2 }}
-              >
-                <Home className="h-4 w-4 relative z-10" />
-              </motion.div>
-              {/* Corner brackets */}
-              <span className="pointer-events-none absolute top-1 left-1 h-2 w-2 border-t border-l rounded-tl-sm" style={{ borderColor: "color-mix(in oklch, var(--neon-cyan) 35%, transparent)" }} />
-              <span className="pointer-events-none absolute bottom-1 right-1 h-2 w-2 border-b border-r rounded-br-sm" style={{ borderColor: "color-mix(in oklch, var(--neon-cyan) 35%, transparent)" }} />
-            </motion.div>
+              SP
+            </span>
+            <span className="hidden text-[15px] font-medium text-fg sm:inline">Sanskar Phougat</span>
           </Link>
 
-          {/* Site name */}
-          <a
-            href={anchor("#home")}
-            className="hidden sm:inline text-sm font-bold tracking-widest text-muted-foreground hover:text-primary transition-colors duration-200"
-          >
-            _sanskar.phougat
-          </a>
-        </div>
-
-        {/* ── Desktop nav (centred) ─────────────────────────────────────── */}
-        <ul className="hidden gap-6 text-xs uppercase tracking-widest md:flex absolute left-1/2 -translate-x-1/2">
-          {[
-            { label: "Home",     hash: "#home",     id: "home"     },
-            { label: "About",    hash: "#about",    id: "about"    },
-            { label: "Projects", hash: "#projects", id: "projects" },
-            { label: "Skills",   hash: "#skills",   id: "skills"   },
-            { label: "Credentials", hash: "#credentials", id: "credentials" },
-            { label: "Contact",  hash: "#contact",  id: "contact"  },
-          ].map(({ label, hash, id }) => {
-            const isActive = !isSubPage && activeSection === id;
-            return (
-              <li key={label} className="relative">
-                <a
-                  href={anchor(hash)}
-                  className="transition-colors duration-200 hover:text-primary"
-                  style={{ color: isActive ? "var(--primary)" : "" }}
-                >
-                  {label}
-                  {/* Active underline dot */}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-dot"
-                      className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full"
-                      style={{ background: "var(--primary)" }}
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </a>
-              </li>
-            );
-          })}
-
-          <li className="relative">
-            <Link
-              to="/timeline"
-              className="transition-colors hover:text-primary"
-              style={{ color: isTimelinePage ? "var(--primary)" : "" }}
-              activeProps={{ style: { color: "var(--primary)" } }}
-            >
-              Timeline
-              {isTimelinePage && (
-                <motion.span
-                  layoutId="nav-active-dot"
-                  className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full"
-                  style={{ background: "var(--primary)" }}
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-            </Link>
-          </li>
-
-          <li className="relative">
-            <Link
-              to="/story"
-              className="transition-colors hover:text-primary"
-              style={{ color: isStoryPage ? "var(--primary)" : "" }}
-              activeProps={{ style: { color: "var(--primary)" } }}
-            >
-              Story
-              {isStoryPage && (
-                <motion.span
-                  layoutId="nav-active-dot"
-                  className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full"
-                  style={{ background: "var(--primary)" }}
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-            </Link>
-          </li>
-        </ul>
-
-        {/* ── Desktop CTAs ──────────────────────────────────────────────── */}
-        <div className={`hidden md:flex items-center gap-3 transition-opacity duration-200 ${
-          modalOpen ? "opacity-0 pointer-events-none" : "opacity-100"
-        }`}>
-          <a
-            href="/resume.pdf"
-            download="Sanskar_Phougat_Resume.pdf"
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs uppercase tracking-widest neon-border text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 font-semibold"
-          >
-            Resume
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" className="h-3 w-3">
-              <path fillRule="evenodd" d="M8 1a.75.75 0 0 1 .75.75v6.69l1.97-1.97a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.53a.75.75 0 0 1 1.06-1.06l1.97 1.97V1.75A.75.75 0 0 1 8 1ZM2.75 13a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z" clipRule="evenodd" />
-            </svg>
-          </a>
-          <a
-            href={anchor("#contact")}
-            className="rounded-full px-4 py-2 text-xs uppercase tracking-widest neon-border text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 font-semibold"
-          >
-            Get in touch
-          </a>
-        </div>
-
-        {/* ── Mobile hamburger ──────────────────────────────────────────── */}
-        <button
-          className="flex md:hidden flex-col gap-1.5 p-2"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={mobileOpen}
-        >
-          {[
-            mobileOpen ? "rotate-45 translate-y-2" : "",
-            mobileOpen ? "opacity-0" : "",
-            mobileOpen ? "-rotate-45 -translate-y-2" : "",
-          ].map((cls, i) => (
-            <span
-              key={i}
-              className={`block h-px w-5 transition-all duration-200 ${cls}`}
-              style={{ background: "var(--neon-cyan)" }}
-            />
-          ))}
-        </button>
-      </nav>
-
-      {/* ── Mobile menu ───────────────────────────────────────────────────── */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22 }}
-            className="md:hidden overflow-hidden"
-            style={{
-              background: "var(--nav-mobile-bg)",
-              backdropFilter: "blur(16px)",
-              borderBottom: "1px solid var(--nav-mobile-border)",
-            }}
-          >
-            <div className="px-6 py-4 space-y-3">
-              {/* Theme toggle row */}
-              <div className="flex items-center gap-3 pb-3 border-b border-border">
-                <ThemeToggle />
-                <span className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Theme</span>
-              </div>
-
-              {[
-                { label: "Home",     hash: "#home",     id: "home"     },
-                { label: "About",    hash: "#about",    id: "about"    },
-                { label: "Projects", hash: "#projects", id: "projects" },
-                { label: "Skills",   hash: "#skills",   id: "skills"   },
-                { label: "Credentials", hash: "#credentials", id: "credentials" },
-                { label: "Contact",  hash: "#contact",  id: "contact"  },
-              ].map(({ label, hash, id }) => {
-                const isActive = !isSubPage && activeSection === id;
+          {/* Desktop links */}
+          <div className="hidden items-center gap-7 lg:flex">
+            <ul className="flex items-center gap-6 text-[14px]">
+              {SECTIONS.map((s) => {
+                const isActive = active === s.id;
                 return (
-                  <a
-                    key={label}
-                    href={anchor(hash)}
-                    className="block text-sm font-semibold uppercase tracking-widest transition-colors"
-                    style={{ color: isActive ? "var(--primary)" : "" }}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {label}
-                  </a>
+                  <li key={s.id} className="relative">
+                    <Link
+                      to="/"
+                      hash={s.id}
+                      className={`flex items-baseline gap-1.5 py-2 transition-colors duration-150 hover:text-fg ${isActive ? "text-fg" : "text-fg-2"}`}
+                      aria-current={isActive ? "location" : undefined}
+                    >
+                      <span className={`font-mono text-[11px] ${isActive ? "text-teal" : "text-fg-3"}`}>{s.index}</span>
+                      {s.label}
+                    </Link>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-marker"
+                        className="absolute inset-x-0 -bottom-[13px] h-px bg-teal"
+                        transition={reduce ? { duration: 0 } : { duration: 0.26, ease: [0.22, 0.61, 0.36, 1] }}
+                      />
+                    )}
+                  </li>
                 );
               })}
+            </ul>
+            <span className="h-4 w-px bg-line-strong" aria-hidden="true" />
+            <ul className="flex items-center gap-6 text-[14px]">
+              <li>
+                <Link to="/story" className={routeLinkCls(location.pathname === "/story")}>
+                  Story
+                </Link>
+              </li>
+              <li>
+                <Link to="/timeline" className={routeLinkCls(location.pathname === "/timeline")}>
+                  Learning log
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-              <Link
-                to="/timeline"
-                className="block text-sm font-semibold uppercase tracking-widest transition-colors"
-                style={{ color: isTimelinePage ? "var(--primary)" : "" }}
-                onClick={() => setMobileOpen(false)}
-              >
-                Timeline
-              </Link>
-              <Link
-                to="/story"
-                className="block text-sm font-semibold uppercase tracking-widest transition-colors"
-                style={{ color: isStoryPage ? "var(--primary)" : "" }}
-                onClick={() => setMobileOpen(false)}
-              >
-                Story
-              </Link>
+          {/* Actions */}
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <ResumeLink className="btn btn-ghost hidden !min-h-9 !px-3.5 text-[13px] sm:inline-flex" />
+            <button
+              ref={menuButton}
+              type="button"
+              className="label inline-flex h-9 items-center gap-2 rounded-[4px] border border-line-strong px-3 text-fg lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
+        </nav>
+      </div>
 
-              <a
-                href="/resume.pdf"
-                download="Sanskar_Phougat_Resume.pdf"
-                className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-primary"
-                onClick={() => setMobileOpen(false)}
-              >
-                Resume ↓
-              </a>
+      {/* Mobile / tablet menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-bg lg:hidden"
+          >
+            <div className="wrap flex min-h-full flex-col py-8">
+              <ul className="divide-y divide-line border-y border-line">
+                {SECTIONS.map((s, i) => (
+                  <li key={s.id}>
+                    <Link
+                      ref={i === 0 ? firstLink : undefined}
+                      to="/"
+                      hash={s.id}
+                      onClick={() => setOpen(false)}
+                      className="flex items-baseline gap-4 py-4 text-[24px] font-medium text-fg"
+                    >
+                      <span className="font-mono text-[12px] text-fg-3">{s.index}</span>
+                      {s.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link to="/story" className="flex items-baseline gap-4 py-4 text-[24px] font-medium text-fg">
+                    <span className="font-mono text-[12px] text-fg-3">→</span>
+                    Story
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/timeline" className="flex items-baseline gap-4 py-4 text-[24px] font-medium text-fg">
+                    <span className="font-mono text-[12px] text-fg-3">→</span>
+                    Learning log
+                  </Link>
+                </li>
+              </ul>
+              <div className="mt-auto flex flex-col gap-3 pt-10">
+                <ResumeLink className="btn btn-primary justify-center" onClick={() => setOpen(false)} />
+                <a href={`mailto:${SITE.email}`} className="btn btn-ghost justify-center">
+                  {SITE.email}
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

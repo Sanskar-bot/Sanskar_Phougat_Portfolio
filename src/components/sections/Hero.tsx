@@ -1,98 +1,84 @@
-import { useRef } from "react";
+import { Link } from "@tanstack/react-router";
 import { TimelinePreview } from "@/components/timeline/TimelinePreview";
+import { SITE } from "@/lib/site";
+
+/** Verified facts only — each line can be checked from a link elsewhere on the page. */
+const DOSSIER: { k: string; v: string }[] = [
+  { k: "Focus", v: "Application security, applied cryptography, secure backends" },
+  { k: "Currently", v: "Research intern, CyberPeace Foundation" },
+  { k: "Ranked", v: "Top 15% globally on TryHackMe" },
+  { k: "Certified", v: "Google Cybersecurity · Claude Certified Developer" },
+  { k: "Studying", v: "B.Tech ECE, JIIT Noida — graduating 2027" },
+];
 
 export function Hero() {
-  const root = useRef<HTMLDivElement>(null);
-
   return (
-    <section id="home" ref={root} className="relative min-h-screen overflow-hidden grid-bg">
-      {/* Radial gradient overlay — theme-aware */}
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
+      {/* Dotted field, right side only, fading out — the one ambient element on the page */}
       <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 80% at 25% 50%, var(--hero-overlay) 0%, transparent 70%)",
-        }}
+        aria-hidden="true"
+        className="dot-field pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 md:block"
+        style={{ maskImage: "linear-gradient(to left, black 30%, transparent)", WebkitMaskImage: "linear-gradient(to left, black 30%, transparent)" }}
       />
 
-      {/* Two-column layout — hero dominates, timeline is a sidebar widget */}
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col lg:flex-row lg:items-center px-6 pt-24 pb-16 gap-10 lg:gap-16">
-
-        {/* ── LEFT: Hero content (~70%) ───────────────────────────────────── */}
-        <div className="flex flex-col justify-center flex-1 min-w-0">
-          <h1 className="hero-title text-5xl font-bold leading-[0.95] sm:text-6xl md:text-7xl xl:text-8xl">
-            <span className="block">Sanskar</span>
-            <span className="block text-gradient">Phougat.</span>
-          </h1>
-
-          <p className="hero-sub mt-8 max-w-xl text-base text-muted-foreground sm:text-lg">
-            Software engineer building secure backends, security tools and LLM-powered
-            products, tested hard and shipped live. Claude Certified Developer.
+      <div className="wrap relative grid gap-14 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-7">
+          <p className="label hero-in" style={{ animationDelay: "0ms" }}>
+            Security engineering — {SITE.location}
           </p>
 
-          <div className="hero-cta mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              className="inline-flex items-center justify-center h-12 rounded-full bg-primary px-6 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105"
-              style={{ boxShadow: "var(--shadow-neon)" }}
-            >
-              View work →
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center h-12 rounded-full neon-border px-6 text-sm font-semibold uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-            >
-              Contact
-            </a>
-          </div>
-
-          <div
-            className="hero-meta mt-16 grid w-full grid-cols-2 gap-x-10 gap-y-8 border-t border-border pt-8 text-xs uppercase tracking-widest text-muted-foreground"
-            style={{ maxWidth: "28rem" }}
+          <h1
+            id="hero-title"
+            className="hero-in mt-6 text-[44px] leading-[1.02] tracking-[-0.03em] text-fg sm:text-[64px] lg:text-[80px]"
+            style={{ animationDelay: "60ms" }}
           >
-            <div>
-              <p className="text-2xl font-bold text-foreground">9</p>
-              <p className="mt-1">Projects on GitHub</p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-foreground">Top 15%</p>
-              <p className="mt-1">TryHackMe global</p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-foreground">CyberPeace</p>
-              <p className="mt-1">Research intern</p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-foreground">JIIT</p>
-              <p className="mt-1">B.Tech ECE '27</p>
-            </div>
+            Sanskar
+            <br />
+            Phougat<span className="text-teal">.</span>
+          </h1>
+
+          <p
+            className="hero-in mt-8 max-w-[34ch] text-[20px] leading-[1.45] text-fg sm:text-[24px]"
+            style={{ animationDelay: "120ms" }}
+          >
+            I build software that has to keep secrets — and then try to break it.
+          </p>
+          <p className="hero-in mt-4 max-w-[56ch] text-[16px] leading-relaxed text-fg-2" style={{ animationDelay: "160ms" }}>
+            Zero-trust medical records, an email phishing analyser, and a live man-in-the-middle lab that shows
+            exactly when end-to-end encryption stops protecting you. Each one documented and on GitHub.
+          </p>
+
+          <div className="hero-in mt-10 flex flex-wrap items-center gap-3" style={{ animationDelay: "200ms" }}>
+            <Link to="/" hash="work" className="btn btn-primary">
+              See the work
+              <svg viewBox="0 0 16 16" className="nudge nudge-down h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M8 3v10M4 9l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+            <a href={SITE.resume.href} download={SITE.resume.filename} className="btn btn-ghost">
+              {SITE.resume.label}
+            </a>
           </div>
         </div>
 
-        {/* ── RIGHT: Timeline preview widget (~28%) ───────────────────────── */}
-        <div className="flex-shrink-0 w-full lg:w-72 xl:w-80 flex flex-col self-center">
-          {/* Label */}
-          <div className="flex items-center gap-2 mb-2.5">
-            <div
-              className="h-px flex-1"
-              style={{ background: "linear-gradient(90deg, oklch(0.82 0.18 170 / 20%), oklch(0.82 0.18 170 / 40%))" }}
-            />
-            <span
-              className="text-[8px] font-bold tracking-[0.3em] uppercase flex-shrink-0"
-              style={{ color: "oklch(0.82 0.18 170 / 50%)", fontFamily: "'JetBrains Mono', monospace" }}
-            >
-              Learning Log
-            </span>
-            <div className="h-px w-6" style={{ background: "oklch(0.82 0.18 170 / 40%)" }} />
+        {/* Reference card */}
+        <aside
+          className="hero-in self-end rounded-[6px] border border-line bg-surface p-6 md:col-span-5 md:ml-auto md:max-w-[420px]"
+          style={{ animationDelay: "240ms", boxShadow: "var(--elev-2)" }}
+          aria-label="At a glance"
+        >
+          <dl className="grid grid-cols-[96px_1fr] gap-x-4 gap-y-3 text-[14px]">
+            {DOSSIER.map((d) => (
+              <div key={d.k} className="contents">
+                <dt className="label pt-[3px]">{d.k}</dt>
+                <dd className="leading-snug text-fg">{d.v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-6">
+            <TimelinePreview />
           </div>
-
-          <TimelinePreview />
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 text-[10px] uppercase tracking-[0.4em] text-muted-foreground animate-pulse">
-        scroll ↓
+        </aside>
       </div>
     </section>
   );

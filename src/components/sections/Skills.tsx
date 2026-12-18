@@ -1,165 +1,98 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { Reveal } from "@/components/Reveal";
+import { SectionHead } from "@/components/SectionHead";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const GREEN = "var(--neon-green)";
-
-const groups = [
+/**
+ * Two honest tiers: "Shipped" = used in a project on this page;
+ * "Working" = used, but not yet the backbone of a shipped project.
+ */
+const ROWS: { area: string; shipped: string[]; working: string[] }[] = [
   {
-    label: "Languages",
-    items: ["Python", "SQL", "TypeScript", "JavaScript", "Java", "C/C++", "Bash"],
+    area: "Application security",
+    shipped: ["Secure coding", "Access control & IDOR fixes", "Input validation", "OWASP Top 10", "API security", "Security review"],
+    working: ["Vulnerability assessment"],
   },
   {
-    label: "Frontend",
-    items: ["React", "Next.js", "Vite", "Tailwind CSS", "Framer Motion", "GSAP", "Three.js", "HTML/CSS"],
+    area: "Cryptography",
+    shipped: ["AES-GCM", "RSA hybrid encryption", "Argon2id", "PBKDF2", "TLS", "k-anonymity lookups"],
+    working: [],
   },
   {
-    label: "Backend & APIs",
-    items: ["FastAPI", "Flask", "Node.js", "Express", "Spring Boot", "REST API", "GraphQL", "JWT"],
+    area: "Threat analysis",
+    shipped: ["Email authentication (SPF, DKIM, DMARC)", "Phishing analysis", "OSINT: WHOIS, AbuseIPDB, VirusTotal"],
+    working: [],
   },
   {
-    label: "Databases & Storage",
-    items: ["PostgreSQL", "SQLAlchemy", "Alembic", "MySQL", "MongoDB", "Prisma ORM"],
+    area: "Security tools",
+    shipped: ["mitmproxy"],
+    working: ["Burp Suite", "Wireshark", "Linux (Kali)", "Cisco Packet Tracer"],
   },
   {
-    label: "Infra, DevOps & Testing",
-    items: ["Docker", "AWS EC2", "GitHub Actions", "Vercel", "Render", "Linux", "Git", "pytest", "Vitest"],
+    area: "Backend",
+    shipped: ["Python", "SQL & PostgreSQL", "FastAPI", "Flask", "pytest", "REST API design"],
+    working: ["Node.js & Express", "TypeScript", "Java & Spring Boot", "C / C++"],
   },
   {
-    label: "Security",
-    items: ["OWASP Top 10", "Access Control", "AES-GCM", "RSA", "Argon2id", "TLS", "SPF/DKIM/DMARC", "Burp Suite", "Wireshark", "mitmproxy"],
+    area: "Infrastructure",
+    shipped: ["Docker", "AWS EC2", "GitHub Actions CI/CD", "TLS & DNS setup"],
+    working: ["Vercel", "Render", "Git"],
   },
   {
-    label: "AI & LLM",
-    items: ["Claude API", "Claude Code", "MCP", "Prompt Engineering", "AWS Bedrock", "Ollama", "Faster-Whisper"],
+    area: "AI systems",
+    shipped: ["Structured LLM output with grounding checks", "Ollama", "Amazon Bedrock", "Faster-Whisper"],
+    working: ["Claude API & MCP (certified)", "Prompt-injection defence"],
   },
 ];
 
-export function Skills() {
-  const ref = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.from(".skills-heading", {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ref.current, start: "top 75%" },
-      });
-
-      gsap.utils.toArray<HTMLElement>(".skill-group").forEach((group, i) => {
-        gsap.from(group, {
-          y: 40,
-          opacity: 0,
-          duration: 0.6,
-          ease: "power3.out",
-          delay: i * 0.07,
-          scrollTrigger: { trigger: group, start: "top 90%" },
-        });
-      });
-    },
-    { scope: ref }
-  );
-
+function Items({ list }: { list: string[] }) {
+  if (list.length === 0) return <span className="text-fg-3">—</span>;
   return (
-    <section id="skills" ref={ref} className="relative py-28">
-      <div className="relative z-10 mx-auto max-w-6xl px-6">
-
-        {/* ── Section header ─────────────────────────────────── */}
-        <div className="skills-heading mb-14">
-          <div className="mb-3 flex items-center gap-2">
-            <span
-              className="text-xs font-semibold uppercase tracking-[0.35em]"
-              style={{ color: GREEN }}
-            >
-              Toolkit
-            </span>
-            <span style={{ color: GREEN, fontSize: "10px" }}>✦</span>
-          </div>
-          <h2
-            className="text-5xl font-bold leading-tight sm:text-6xl"
-            style={{ fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-0.02em" }}
-          >
-            Stack &amp; <span style={{ color: GREEN }}>tools.</span>
-          </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Technologies, frameworks, and platforms I use to design, build,
-            and ship production-grade software.
-          </p>
-        </div>
-
-        {/* ── Skill groups ───────────────────────────────────── */}
-        <div className="space-y-10">
-          {groups.map((g) => (
-            <div key={g.label} className="skill-group">
-              {/* Category label + separator */}
-              <div className="mb-5 flex items-center gap-4">
-                <span
-                  className="text-[11px] font-semibold uppercase tracking-[0.3em] whitespace-nowrap"
-                  style={{ color: GREEN }}
-                >
-                  {g.label}
-                </span>
-                <div
-                  className="h-px flex-1"
-                  style={{ background: "var(--tile-separator)" }}
-                />
-              </div>
-
-              {/* Skill tiles */}
-              <div className="flex flex-wrap gap-3">
-                {g.items.map((skill) => (
-                  <SkillTile key={skill} skill={skill} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-      </div>
-    </section>
+    <span>
+      {list.map((s, i) => (
+        <span key={s}>
+          {s}
+          {i < list.length - 1 && <span className="mx-2 text-fg-3" aria-hidden="true">·</span>}
+        </span>
+      ))}
+    </span>
   );
 }
 
-function SkillTile({ skill }: { skill: string }) {
+export function Skills() {
   return (
-    <div
-      className="group relative flex cursor-default select-none items-center justify-center rounded-xl px-6 py-4 transition-all duration-200 hover:-translate-y-0.5"
-      style={{
-        background: "var(--tile-bg)",
-        border: "1px solid var(--tile-border)",
-        backdropFilter: "blur(8px)",
-        minWidth: "100px",
-      }}
-      onMouseEnter={(e) => {
-        const el = e.currentTarget;
-        el.style.borderColor = `var(--neon-green)`;
-        el.style.background = "var(--tile-bg-hover)";
-        el.style.boxShadow = `0 0 16px oklch(from var(--neon-green) l c h / 15%), 0 4px 16px oklch(0.05 0.02 260 / 40%)`;
-      }}
-      onMouseLeave={(e) => {
-        const el = e.currentTarget;
-        el.style.borderColor = "var(--tile-border)";
-        el.style.background = "var(--tile-bg)";
-        el.style.boxShadow = "none";
-      }}
-    >
-      {/* Top shimmer on hover */}
-      <div
-        className="pointer-events-none absolute left-0 right-0 top-0 h-px opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-        style={{ background: `linear-gradient(90deg, transparent, var(--neon-green), transparent)` }}
-      />
+    <section id="toolkit" aria-labelledby="toolkit-title" className="py-20 md:py-28">
+      <div className="wrap">
+        <SectionHead
+          id="toolkit"
+          index="03"
+          title="Toolkit"
+          standfirst="Split honestly: what I’ve shipped with, and what I can work with but haven’t yet built a project around."
+        />
 
-      <span
-        className="text-sm font-medium text-foreground"
-        style={{ fontFamily: "'JetBrains Mono', monospace" }}
-      >
-        {skill}
-      </span>
-    </div>
+        <Reveal className="mt-12 md:mt-16">
+          {/* Column heads (desktop) */}
+          <div className="hidden grid-cols-12 gap-8 border-b border-line pb-3 md:grid" aria-hidden="true">
+            <span className="label col-span-2">Area</span>
+            <span className="label col-span-6">Shipped with</span>
+            <span className="label col-span-4">Working knowledge</span>
+          </div>
+
+          <dl>
+            {ROWS.map((r) => (
+              <div key={r.area} className="grid gap-2 border-b border-line py-5 md:grid-cols-12 md:gap-8">
+                <dt className="text-[15px] font-medium text-fg md:col-span-2">{r.area}</dt>
+                <dd className="text-[15px] leading-relaxed text-fg md:col-span-6">
+                  <span className="label mr-2 md:hidden">Shipped</span>
+                  <Items list={r.shipped} />
+                </dd>
+                <dd className="text-[15px] leading-relaxed text-fg-2 md:col-span-4">
+                  <span className="label mr-2 md:hidden">Working</span>
+                  <Items list={r.working} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
+    </section>
   );
 }

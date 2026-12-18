@@ -1,40 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sanskar Phougat — Software Engineer · Backend, Security &amp; AI</title>
-    <meta name="description" content="Portfolio of Sanskar Phougat — software engineer building secure backends, security tools and LLM apps. Claude Certified Developer. Live projects: Gatepass, PassGuard." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <title>Sanskar Phougat — Security engineering</title>
+    <meta name="description" content="Sanskar Phougat builds and breaks security software: a zero-trust medical records platform, an explainable phishing analyser and a live man-in-the-middle lab. Final-year B.Tech at JIIT Noida." />
+    <meta name="author" content="Sanskar Phougat" />
+    <meta name="theme-color" content="#0b1117" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sanskar Phougat — Security engineering" />
+    <meta property="og:description" content="Security projects written up properly: zero-trust medical records, phishing analysis, a MITM attack lab and more." />
+    <meta name="twitter:card" content="summary" />
 
     <!--
-      Blocking theme script — runs synchronously BEFORE any HTML renders.
-      This is the only reliable way to prevent a flash of wrong theme.
-      DO NOT move this to a useEffect or defer it.
+      Blocking theme script: runs before first paint so there is no flash of
+      the wrong theme. Dark is the default when nothing has been saved.
     -->
     <script>
       (function () {
         try {
-          var theme = localStorage.getItem("portfolio-theme");
-          if (theme === "light") {
-            document.documentElement.setAttribute("data-theme", "light");
-            document.documentElement.classList.remove("dark");
-          } else {
-            document.documentElement.removeAttribute("data-theme");
-            document.documentElement.classList.add("dark");
+          var light = localStorage.getItem("portfolio-theme") === "light";
+          var root = document.documentElement;
+          if (light) {
+            root.setAttribute("data-theme", "light");
+            root.classList.remove("dark");
+            document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f4f6f8");
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <!--
-    DO NOT add text-white or bg-black here — they hard-code colors
-    that fight the CSS custom-property theme system.
-    Body background + text are driven entirely by var(--background) / var(--foreground).
-  -->
   <body>
+    <noscript>
+      <p style="font-family: system-ui, sans-serif; padding: 24px; max-width: 60ch">
+        This portfolio needs JavaScript. You can still reach Sanskar Phougat at
+        <a href="mailto:sanskarphougat34@gmail.com">sanskarphougat34@gmail.com</a> or on
+        <a href="https://github.com/Sanskar-bot">GitHub</a>.
+      </p>
+    </noscript>
     <div id="app"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
