@@ -56,7 +56,7 @@ function useHideOnScroll() {
 function ResumeLink({ className = "", onClick }: { className?: string; onClick?: () => void }) {
   return (
     <a href={SITE.resume.href} download={SITE.resume.filename} className={className} onClick={onClick}>
-      Résumé
+      Resume
       <svg viewBox="0 0 16 16" className="nudge nudge-down h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" strokeLinecap="round" strokeLinejoin="round" />
       </svg>

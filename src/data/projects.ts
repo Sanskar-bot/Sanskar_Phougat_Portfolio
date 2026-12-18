@@ -1,6 +1,6 @@
 /**
  * Project content. Every figure and claim here comes from the project's own
- * README / repository or the verified résumé facts. Do not add numbers that
+ * README / repository or the verified resume facts. Do not add numbers that
  * aren't measured somewhere.
  */
 

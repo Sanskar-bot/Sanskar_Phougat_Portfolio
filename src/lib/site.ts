@@ -9,7 +9,7 @@ export const SITE = {
   resume: {
     href: "/Sanskar_Phougat_Cybersecurity_Resume.pdf",
     filename: "Sanskar_Phougat_Cybersecurity_Resume.pdf",
-    label: "Download cybersecurity résumé",
+    label: "Download Cybersecurity Resume",
   },
   links: {
     github: "https://github.com/Sanskar-bot",

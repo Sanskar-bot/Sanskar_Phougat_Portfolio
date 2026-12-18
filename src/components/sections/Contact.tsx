@@ -76,7 +76,7 @@ export function Contact() {
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
             <Link to="/story" className="hover:text-fg">Story</Link>
             <Link to="/timeline" className="hover:text-fg">Learning log</Link>
-            <a href={SITE.resume.href} download={SITE.resume.filename} className="hover:text-fg">Résumé (PDF)</a>
+            <a href={SITE.resume.href} download={SITE.resume.filename} className="hover:text-fg">Resume (PDF)</a>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
